@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="fly Visuals — modern Minecraft launcher, mods, resource packs, shaders and flyPhone." />
+  <title>fly Visuals — Obsidian Blue</title>
+  <link rel="icon" href="assets/flyVisuals_icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><span></span><span></span><span></span></div>
+  <header class="site-header glass">
+    <a class="brand" href="#home" aria-label="fly Visuals home">
+      <img src="assets/flyVisuals_logo_transparent.png" alt="" />
+      <span>fly <b>Visuals</b></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#features" data-i18n="nav.features">Features</a>
+      <a href="#download" data-i18n="nav.download">Download</a>
+      <a href="#requirements" data-i18n="nav.requirements">Requirements</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <select id="siteLanguage" aria-label="Language"></select>
+      <a class="button small ghost" href="https://github.com/a26095925-bot/fly-visuals" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow"><i></i><span data-i18n="hero.badge">Obsidian Blue · built for Minecraft</span></span>
+        <h1 data-i18n="hero.title">Visuals that feel<br /><em>effortless.</em></h1>
+        <p data-i18n="hero.subtitle">A dark, smooth Minecraft launcher with glass interfaces, flyPhone, mods, resource packs and shaders — all in one place.</p>
+        <div class="hero-actions">
+          <a class="button primary" id="heroDownload" href="https://github.com/a26095925-bot/fly-visuals/releases/latest" target="_blank" rel="noopener">
+            <span data-i18n="hero.download">Download launcher</span><span aria-hidden="true">↗</span>
+          </a>
+          <a class="button ghost" href="#features" data-i18n="hero.explore">Explore features</a>
+        </div>
+        <div class="hero-meta">
+          <span class="status-dot"></span>
+          <span><b id="releaseVersion">v2.0.1</b> · <span data-i18n="hero.latest">latest release</span></span>
+          <span class="meta-separator">•</span>
+          <span>Windows x64</span>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="visual-glow"></div>
+        <div class="launcher-mock glass-strong">
+          <div class="mock-title"><span class="mock-logo"></span><span>fly Visuals</span><i></i><i></i><i></i></div>
+          <div class="mock-body">
+            <div class="mock-sidebar"><span class="active"></span><span></span><span></span><span></span></div>
+            <div class="mock-content">
+              <div class="mock-hero"><small>MINECRAFT · FABRIC</small><strong>Obsidian<br />Blue</strong><p></p><div class="mock-button"></div></div>
+              <div class="mock-cards"><span></span><span></span><span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="floating-chip chip-one">✦ Smooth animations</div>
+        <div class="floating-chip chip-two">◈ Dark glass UI</div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-heading">
+        <span class="eyebrow" data-i18n="features.eyebrow">Everything included</span>
+        <h2 data-i18n="features.title">One launcher. Every detail.</h2>
+        <p data-i18n="features.subtitle">Designed to be beautiful, fast and useful from the first launch.</p>
+      </div>
+      <div class="card-grid">
+        <article class="feature-card glass"><span class="feature-icon">◈</span><h3 data-i18n="features.uiTitle">Obsidian Blue interface</h3><p data-i18n="features.uiText">Smooth glass panels, soft glow, rounded shapes and non-pixel visuals in launcher and mod.</p></article>
+        <article class="feature-card glass"><span class="feature-icon">✦</span><h3 data-i18n="features.contentTitle">Content manager</h3><p data-i18n="features.contentText">Download mods, resource packs and shader packs from Modrinth without leaving the launcher.</p></article>
+        <article class="feature-card glass"><span class="feature-icon">▣</span><h3 data-i18n="features.phoneTitle">flyPhone & profiles</h3><p data-i18n="features.phoneText">Multiple offline profiles, separate phone histories, contacts, alerts and smooth animations.</p></article>
+        <article class="feature-card glass"><span class="feature-icon">↻</span><h3 data-i18n="features.updatesTitle">Automatic updates</h3><p data-i18n="features.updatesText">Launcher and compatible mod updates with integrity checks and downgrade protection.</p></article>
+        <article class="feature-card glass"><span class="feature-icon">⌨</span><h3 data-i18n="features.soundsTitle">Keyboard & mouse sounds</h3><p data-i18n="features.soundsText">Bundled sound packs with volume controls, previews and per-input toggles.</p></article>
+        <article class="feature-card glass"><span class="feature-icon">◎</span><h3 data-i18n="features.languagesTitle">Five languages</h3><p data-i18n="features.languagesText">English, Українська, Polski, Русский and Deutsch, plus a guided first-run setup.</p></article>
+      </div>
+    </section>
+
+    <section class="section download-section" id="download">
+      <div class="section-heading">
+        <span class="eyebrow" data-i18n="download.eyebrow">Ready to play</span>
+        <h2 data-i18n="download.title">Get fly Visuals</h2>
+        <p data-i18n="download.subtitle">Choose the Windows installer or grab the mod JAR directly.</p>
+      </div>
+      <div class="download-grid">
+        <article class="download-card glass-strong">
+          <span class="download-icon">↓</span>
+          <div><span class="card-kicker">WINDOWS X64 · NSIS</span><h3 data-i18n="download.setupTitle">Launcher setup</h3><p data-i18n="download.setupText">Installs the launcher, creates shortcuts and bundles the latest compatible mod.</p></div>
+          <a class="button primary full" id="setupDownload" href="https://github.com/a26095925-bot/fly-visuals/releases/latest" target="_blank" rel="noopener" data-i18n="download.getSetup">Download setup</a>
+          <small id="setupMeta"> fly-visuals-setup-2.0.1-x64.exe</small>
+        </article>
+        <article class="download-card glass">
+          <span class="download-icon secondary"> JAR</span>
+          <div><span class="card-kicker">FABRIC · MINECRAFT 1.21.11</span><h3 data-i18n="download.modTitle">fly Visuals mod</h3><p data-i18n="download.modText">The client mod with ClickGUI, flyPhone, sounds and visual modules.</p></div>
+          <a class="button ghost full" id="modDownload" href="https://github.com/a26095925-bot/fly-visuals/releases/latest" target="_blank" rel="noopener" data-i18n="download.getMod">Download mod JAR</a>
+          <small id="modMeta">fly-visuals-2.0.1.jar</small>
+        </article>
+      </div>
+      <p class="release-note"><span class="status-dot"></span><span id="releaseStatus" data-i18n="download.live">Download links follow the latest GitHub release automatically.</span></p>
+    </section>
+
+    <section class="section" id="requirements">
+      <div class="section-heading"><span class="eyebrow" data-i18n="requirements.eyebrow">Before you play</span><h2 data-i18n="requirements.title">Simple requirements</h2></div>
+      <div class="requirements-grid glass">
+        <div><b>Windows 10/11 x64</b><span data-i18n="requirements.os">For the NSIS launcher setup.</span></div>
+        <div><b>Java 21 / Java 25</b><span data-i18n="requirements.java">Auto-detected; 1.21.11 uses Java 21, 26.3 uses Java 25.</span></div>
+        <div><b>4–8 GB RAM</b><span data-i18n="requirements.ram">Adjust memory in Settings or during first-run setup.</span></div>
+        <div><b>Internet connection</b><span data-i18n="requirements.internet">Minecraft, Fabric, mods and updates download on first use.</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section-heading"><span class="eyebrow" data-i18n="faq.eyebrow">Good to know</span><h2 data-i18n="faq.title">Frequently asked</h2></div>
+      <div class="faq-list">
+        <details class="glass" open><summary data-i18n="faq.q1">Is this the same as the GitHub ZIP?</summary><p data-i18n="faq.a1">No. The new download is a real NSIS installer. The old portable ZIP remains available in earlier releases.</p></details>
+        <details class="glass"><summary data-i18n="faq.q2">Do you need a Microsoft account?</summary><p data-i18n="faq.a2">Offline profiles are available for nicknames and flyPhone identity. No password is stored by the launcher.</p></details>
+        <details class="glass"><summary data-i18n="faq.q3">Will my mods be deleted?</summary><p data-i18n="faq.a3">No. Disabled mods are preserved as .disabled files, and updates never intentionally delete your content.</p></details>
+        <details class="glass"><summary data-i18n="faq.q4">Where can I find the source or older releases?</summary><p><a href="https://github.com/a26095925-bot/fly-visuals" target="_blank" rel="noopener">GitHub repository ↗</a></p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer glass">
+    <a class="brand" href="#home"><img src="assets/flyVisuals_logo_transparent.png" alt="" /><span>fly <b>Visuals</b></span></a>
+    <p data-i18n="footer.text">Made for smooth Minecraft visuals.</p>
+    <a href="https://github.com/a26095925-bot/fly-visuals/releases" target="_blank" rel="noopener" data-i18n="footer.releases">Releases ↗</a>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
