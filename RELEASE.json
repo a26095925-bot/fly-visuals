@@ -1,0 +1,8 @@
+{
+    "name":  "fly Visuals 2.0",
+    "minecraft":  "1.21.11",
+    "launcher":  "fly-visuals-launcher-win32-x64.zip",
+    "modJar":  "fly-visuals-2.0.jar",
+    "launcherSha256":  "8A03C6CC9DFFB3413E7532B63004D3628362516652A1972FA84D7B067755C24F",
+    "modJarSha256":  "0B720CF49101AD90B5768B3B3EA70D688041E99DBD22CD82306DF536D0B461D0"
+}
