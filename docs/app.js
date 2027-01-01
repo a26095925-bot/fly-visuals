@@ -2,22 +2,24 @@
   const DOWNLOAD_BASE = 'https://pub-d1bc0dd2400a4f55aceddb4acb3c48b0.r2.dev';
   const FALLBACK = {
     tag_name: 'v2.1.0',
-    html_url: 'https://fly-visuals.pages.dev/#download',
+    html_url: 'https://github.com/a26095925-bot/fly-visuals/releases/tag/v2.1.0',
     assets: [
-      { name: 'fly-visuals-setup-2.1.0-x64.exe', size: 110179823, browser_download_url: `${DOWNLOAD_BASE}/fly-visuals-setup-2.1.0-x64.exe` },
-      { name: 'fly-visuals-2.1.0.jar', size: 6181858, browser_download_url: `${DOWNLOAD_BASE}/fly-visuals-2.1.0.jar` },
+      { name: 'fly-visuals-setup-2.1.0-x64.exe', size: 110217545, browser_download_url: `${DOWNLOAD_BASE}/fly-visuals-setup-2.1.0-x64.exe` },
+      { name: 'fly-visuals-2.1.0.jar', size: 6328223, browser_download_url: `${DOWNLOAD_BASE}/fly-visuals-2.1.0.jar` },
     ],
   };
 
+  const changelog = window.FLY_SITE_CHANGELOG || {};
+
   const en = {
     langName: 'English',
-    'nav.features': 'Features', 'nav.download': 'Download', 'nav.requirements': 'Requirements', 'nav.faq': 'FAQ',
+    'nav.features': 'Features', 'nav.download': 'Download', 'nav.cabinet': 'Cabinet', 'nav.requirements': 'Requirements', 'nav.faq': 'FAQ',
     'hero.badge': 'Obsidian Blue · built for Minecraft',
     'hero.title': 'Visuals that feel|effortless.',
-    'hero.subtitle': 'A dark, smooth Minecraft launcher with glass interfaces, flyPhone, mods, resource packs and shaders — all in one place.',
+    'hero.subtitle': 'A dark, smooth Minecraft launcher with solid dark interfaces, flyPhone, mods, resource packs and shaders — all in one place.',
     'hero.download': 'Download launcher', 'hero.explore': 'Explore features', 'hero.latest': 'latest release',
     'features.eyebrow': 'Everything included', 'features.title': 'One launcher. Every detail.', 'features.subtitle': 'Designed to be beautiful, fast and useful from the first launch.',
-    'features.uiTitle': 'Obsidian Blue interface', 'features.uiText': 'Smooth glass panels, soft glow, rounded shapes and non-pixel visuals in launcher and mod.',
+    'features.uiTitle': 'Obsidian Blue interface', 'features.uiText': 'Smooth solid panels, dark-blue accents, rounded shapes and non-pixel visuals in launcher and mod.',
     'features.contentTitle': 'Content manager', 'features.contentText': 'Download mods, resource packs and shader packs from Modrinth without leaving the launcher.',
     'features.phoneTitle': 'flyPhone & profiles', 'features.phoneText': 'Multiple offline profiles, separate phone histories, contacts, alerts and smooth animations.',
     'features.updatesTitle': 'Automatic updates', 'features.updatesText': 'Launcher and compatible mod updates with integrity checks and downgrade protection.',
@@ -33,20 +35,22 @@
   };
   const uk = {
     langName: 'Українська',
-    'nav.features': 'Можливості', 'nav.download': 'Завантажити', 'nav.requirements': 'Вимоги', 'nav.faq': 'FAQ',
-    'hero.badge': 'Obsidian Blue · для Minecraft', 'hero.title': 'Візуали, які|працюють легко.', 'hero.subtitle': 'Темний плавний лаунчер Minecraft зі скляним інтерфейсом, flyPhone, модами, ресурспаками й шейдерами в одному місці.', 'hero.download': 'Завантажити лаунчер', 'hero.explore': 'Дивитися можливості', 'hero.latest': 'останній реліз',
+    'nav.features': 'Можливості', 'nav.download': 'Завантажити', 'nav.cabinet': 'Кабінет', 'nav.requirements': 'Вимоги', 'nav.faq': 'FAQ',
+    'hero.badge': 'Obsidian Blue · для Minecraft', 'hero.title': 'Візуали, які|працюють легко.', 'hero.subtitle': 'Темний плавний лаунчер Minecraft з суцільним темним інтерфейсом, flyPhone, модами, ресурспаками й шейдерами в одному місці.', 'hero.download': 'Завантажити лаунчер', 'hero.explore': 'Дивитися можливості', 'hero.latest': 'останній реліз',
     'features.eyebrow': 'Усе включено', 'features.title': 'Один лаунчер. Уся деталь.', 'features.subtitle': 'Красиво, швидко й зручно з першого запуску.',
-    'features.uiTitle': 'Інтерфейс Obsidian Blue', 'features.uiText': 'Плавне скло, м’яке сяйво, округлі форми й не піксельний вигляд у лаунчері та моді.', 'features.contentTitle': 'Менеджер контенту', 'features.contentText': 'Завантажуй моди, ресурспаки й шейдери з Modrinth без виходу з лаунчера.', 'features.phoneTitle': 'flyPhone й профілі', 'features.phoneText': 'Кілька офлайн-профілів, окремі історії телефону, контакти, сповіщення й плавні анімації.', 'features.updatesTitle': 'Автооновлення', 'features.updatesText': 'Оновлення лаунчера й сумісного мода з перевіркою цілісності та захистом від downgrade.', 'features.soundsTitle': 'Звуки клавіатури й миші', 'features.soundsText': 'Вбудовані саундпаки з гучністю, previews і окремими перемикачами.', 'features.languagesTitle': 'П’ять мов', 'features.languagesText': 'English, Українська, Polski, Русский and Deutsch, плюс покрокове перше налаштування.',
+    'features.uiTitle': 'Інтерфейс Obsidian Blue', 'features.uiText': 'Суцільні темні панелі, темно-сині акценти, округлі форми й не піксельний вигляд у лаунчері та моді.', 'features.contentTitle': 'Менеджер контенту', 'features.contentText': 'Завантажуй моди, ресурспаки й шейдери з Modrinth без виходу з лаунчера.', 'features.phoneTitle': 'flyPhone й профілі', 'features.phoneText': 'Кілька офлайн-профілів, окремі історії телефону, контакти, сповіщення й плавні анімації.', 'features.updatesTitle': 'Автооновлення', 'features.updatesText': 'Оновлення лаунчера й сумісного мода з перевіркою цілісності та захистом від downgrade.', 'features.soundsTitle': 'Звуки клавіатури й миші', 'features.soundsText': 'Вбудовані саундпаки з гучністю, previews і окремими перемикачами.', 'features.languagesTitle': 'П’ять мов', 'features.languagesText': 'English, Українська, Polski, Русский and Deutsch, плюс покрокове перше налаштування.',
     'download.eyebrow': 'Готово до гри', 'download.title': 'Отримати fly Visuals', 'download.subtitle': 'Обери Windows setup або завантаж мод JAR окремо.', 'download.setupTitle': 'Setup лаунчера', 'download.setupText': 'Встановлює лаунчер, створює ярлики й додає сумісний мод.', 'download.getSetup': 'Завантажити setup', 'download.modTitle': 'Мод fly Visuals', 'download.modText': 'Клієнтський мод із ClickGUI, flyPhone, звуками й візуальними модулями.', 'download.getMod': 'Завантажити мод JAR', 'download.live': 'Завантаження лаунчера й мода розміщено в Cloudflare R2.',
     'requirements.eyebrow': 'Перед грою', 'requirements.title': 'Прості вимоги', 'requirements.os': 'Для NSIS setup лаунчера.', 'requirements.java': 'Авто-виявлення; 1.21.11 використовує Java 21, 26.3 — Java 25.', 'requirements.ram': 'Налаштуй RAM у Settings або під час першого запуску.', 'requirements.internet': 'Minecraft, Fabric, моди й оновлення завантажуються при першому використанні.',
     'faq.eyebrow': 'Корисно знати', 'faq.title': 'Часті запитання', 'faq.q1': 'Це той самий GitHub ZIP?', 'faq.a1': 'Ні. Нова збірка — справжній NSIS installer. Старий портативний ZIP доступний у попередніх релізах.', 'faq.q2': 'Потрібен Microsoft акаунт?', 'faq.a2': 'Доступні офлайн-профілі для ніка й ідентифікації flyPhone. Пароль лаунчер не зберігає.', 'faq.q3': 'Чи видаляться мої моди?', 'faq.a3': 'Ні. Вимкнені моди зберігаються як .disabled, а оновлення не видаляють контент.', 'faq.q4': 'Де знайти сорси або старі релізи?',
     'footer.text': 'Створено для плавних візуалів Minecraft.', 'footer.releases': 'Релізи ↗',
   };
+  Object.assign(en, changelog.en || {});
+  Object.assign(uk, changelog.uk || {});
   const translations = {
     en: { ...en, langName: 'English' },
     uk: { ...uk, langName: 'Українська' },
     pl: { langName: 'Polski', 'nav.download': 'Pobierz', 'hero.download': 'Pobierz launcher', 'download.title': 'Pobierz fly Visuals' },
-    ru: { ...en, ...(window.FLY_SITE_RU || {}), langName: 'Русский' },
+    ru: { ...en, ...(changelog.ru || {}), ...(window.FLY_SITE_RU || {}), langName: 'Русский' },
     de: { langName: 'Deutsch', 'nav.download': 'Herunterladen', 'hero.download': 'Launcher herunterladen', 'download.title': 'fly Visuals herunterladen' },
   };
 
@@ -71,6 +75,9 @@
     if (select) {
       select.innerHTML = Object.entries(translations).map(([code, meta]) => `<option value="${code}">${meta.langName}</option>`).join('');
       select.value = state.lang;
+    }
+    if (typeof CustomEvent === 'function') {
+      document.dispatchEvent(new CustomEvent('fly:languagechange', { detail: { lang: state.lang } }));
     }
   }
 

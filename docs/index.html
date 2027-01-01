@@ -7,9 +7,9 @@
   <title>fly Visuals — Obsidian Blue</title>
   <link rel="icon" href="assets/flyVisuals_icon.png" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="animations.css" />
 </head>
 <body>
-  <div class="ambient" aria-hidden="true"><span></span><span></span><span></span></div>
   <header class="site-header glass">
     <a class="brand" href="#home" aria-label="fly Visuals home">
       <img src="assets/flyVisuals_logo_transparent.png" alt="fly Visuals" />
@@ -17,6 +17,8 @@
     <nav aria-label="Main navigation">
       <a href="#features" data-i18n="nav.features">Features</a>
       <a href="#download" data-i18n="nav.download">Download</a>
+      <a href="#cabinet" data-i18n="nav.cabinet">Cabinet</a>
+      <a href="#changelog" data-i18n="nav.changelog">Changelog</a>
       <a href="#requirements" data-i18n="nav.requirements">Requirements</a>
       <a href="#faq" data-i18n="nav.faq">FAQ</a>
     </nav>
@@ -31,7 +33,7 @@
       <div class="hero-copy">
         <span class="eyebrow"><i></i><span data-i18n="hero.badge">Obsidian Blue · built for Minecraft</span></span>
         <h1 data-i18n="hero.title">Visuals that feel<br /><em>effortless.</em></h1>
-        <p data-i18n="hero.subtitle">A dark, smooth Minecraft launcher with glass interfaces, flyPhone, mods, resource packs and shaders — all in one place.</p>
+        <p data-i18n="hero.subtitle">A dark, smooth Minecraft launcher with solid dark interfaces, flyPhone, mods, resource packs and shaders — all in one place.</p>
         <div class="hero-actions">
           <a class="button primary" id="heroDownload" href="https://pub-d1bc0dd2400a4f55aceddb4acb3c48b0.r2.dev/fly-visuals-setup-2.1.0-x64.exe" target="_blank" rel="noopener">
             <span data-i18n="hero.download">Download launcher</span><span aria-hidden="true">↗</span>
@@ -46,7 +48,6 @@
         </div>
       </div>
       <div class="hero-visual" aria-hidden="true">
-        <div class="visual-glow"></div>
         <div class="launcher-mock glass-strong">
           <div class="mock-title"><span class="mock-logo"></span><span>fly Visuals</span><i></i><i></i><i></i></div>
           <div class="mock-body">
@@ -57,8 +58,6 @@
             </div>
           </div>
         </div>
-        <div class="floating-chip chip-one">✦ Smooth animations</div>
-        <div class="floating-chip chip-two">◈ Dark glass UI</div>
       </div>
     </section>
 
@@ -69,7 +68,7 @@
         <p data-i18n="features.subtitle">Designed to be beautiful, fast and useful from the first launch.</p>
       </div>
       <div class="card-grid">
-        <article class="feature-card glass"><span class="feature-icon">◈</span><h3 data-i18n="features.uiTitle">Obsidian Blue interface</h3><p data-i18n="features.uiText">Smooth glass panels, soft glow, rounded shapes and non-pixel visuals in launcher and mod.</p></article>
+        <article class="feature-card glass"><span class="feature-icon">◈</span><h3 data-i18n="features.uiTitle">Obsidian Blue interface</h3><p data-i18n="features.uiText">Smooth solid panels, dark-blue accents, rounded shapes and non-pixel visuals in launcher and mod.</p></article>
         <article class="feature-card glass"><span class="feature-icon">✦</span><h3 data-i18n="features.contentTitle">Content manager</h3><p data-i18n="features.contentText">Download mods, resource packs and shader packs from Modrinth without leaving the launcher.</p></article>
         <article class="feature-card glass"><span class="feature-icon">▣</span><h3 data-i18n="features.phoneTitle">flyPhone & profiles</h3><p data-i18n="features.phoneText">Multiple offline profiles, separate phone histories, contacts, alerts and smooth animations.</p></article>
         <article class="feature-card glass"><span class="feature-icon">↻</span><h3 data-i18n="features.updatesTitle">Automatic updates</h3><p data-i18n="features.updatesText">Launcher and compatible mod updates with integrity checks and downgrade protection.</p></article>
@@ -101,6 +100,154 @@
       <p class="release-note"><span class="status-dot"></span><span id="releaseStatus" data-i18n="download.live">Launcher and mod downloads are hosted on Cloudflare R2.</span></p>
     </section>
 
+    <section class="section cabinet-section" id="cabinet" aria-labelledby="cabinetTitle">
+      <div class="section-heading cabinet-heading">
+        <span class="eyebrow" data-cabinet-i18n="cabinet.eyebrow">Account cabinet</span>
+        <h2 id="cabinetTitle" data-cabinet-i18n="cabinet.title">Your fly Visuals account</h2>
+        <p data-cabinet-i18n="cabinet.subtitle">Manage your profile, Minecraft nickname, skin and public configs.</p>
+      </div>
+
+      <div class="cabinet-shell">
+        <div class="cabinet-status is-checking" id="cabinetStatus" role="status" aria-live="polite">
+          <span class="cabinet-status-dot" aria-hidden="true"></span>
+          <div>
+            <strong id="cabinetStatusTitle" data-cabinet-i18n="cabinet.setupTitle">Account service setup required</strong>
+            <p id="cabinetStatusText" data-cabinet-i18n="cabinet.setupText">Set window.FLY_API_BASE to a deployed Worker origin. Sign-in is unavailable until then.</p>
+          </div>
+        </div>
+
+        <div class="cabinet-tabs" role="tablist" aria-label="Cabinet sections">
+          <button class="cabinet-tab is-active" id="cabinetTabAccount" type="button" role="tab" aria-selected="true" aria-controls="cabinetPanelAccount" data-cabinet-tab="account">
+            <span data-cabinet-i18n="cabinet.tabAccount">Account</span>
+          </button>
+          <button class="cabinet-tab" id="cabinetTabProfile" type="button" role="tab" aria-selected="false" aria-controls="cabinetPanelProfile" data-cabinet-tab="profile" tabindex="-1">
+            <span data-cabinet-i18n="cabinet.tabProfile">Minecraft profile</span>
+          </button>
+          <button class="cabinet-tab" id="cabinetTabSkin" type="button" role="tab" aria-selected="false" aria-controls="cabinetPanelSkin" data-cabinet-tab="skin" tabindex="-1">
+            <span data-cabinet-i18n="cabinet.tabSkin">Skin</span>
+          </button>
+          <button class="cabinet-tab" id="cabinetTabConfigs" type="button" role="tab" aria-selected="false" aria-controls="cabinetPanelConfigs" data-cabinet-tab="configs" tabindex="-1">
+            <span data-cabinet-i18n="cabinet.tabConfigs">Public configs</span>
+          </button>
+        </div>
+
+        <div class="cabinet-panels">
+          <section class="cabinet-panel is-active" id="cabinetPanelAccount" role="tabpanel" aria-labelledby="cabinetTabAccount" data-cabinet-panel="account">
+            <div class="cabinet-panel-heading">
+              <span class="cabinet-kicker" data-cabinet-i18n="cabinet.accountKicker">ACCOUNT</span>
+              <h3 data-cabinet-i18n="cabinet.accountTitle">Sign in or view your account</h3>
+            </div>
+
+            <div class="cabinet-signed-out" id="cabinetSignedOut">
+              <p data-cabinet-i18n="cabinet.signInPrompt">Use GitHub or Google to sign in. Account actions stay disabled until the Worker is available.</p>
+              <div class="cabinet-oauth-buttons">
+                <a class="button primary cabinet-oauth is-disabled" id="cabinetGithubSignIn" href="/api/auth/github/start" data-oauth-provider="github" aria-disabled="true" tabindex="-1">
+                  <span data-cabinet-i18n="cabinet.githubSignIn">Sign in with GitHub</span>
+                </a>
+                <a class="button ghost cabinet-oauth is-disabled" id="cabinetGoogleSignIn" href="/api/auth/google/start" data-oauth-provider="google" aria-disabled="true" tabindex="-1">
+                  <span data-cabinet-i18n="cabinet.googleSignIn">Sign in with Google</span>
+                </a>
+              </div>
+              <p class="cabinet-help" data-cabinet-i18n="cabinet.oauthNote">OAuth is handled by the configured Worker; no password is stored on this site.</p>
+            </div>
+
+            <div class="cabinet-user" id="cabinetUser" hidden>
+              <img class="cabinet-avatar" id="cabinetAvatar" alt="" referrerpolicy="no-referrer" hidden />
+              <div class="cabinet-user-copy">
+                <span class="cabinet-kicker" data-cabinet-i18n="cabinet.signedIn">SIGNED IN</span>
+                <h3 id="cabinetDisplayName"></h3>
+                <p id="cabinetUserMeta"></p>
+              </div>
+              <button class="button ghost small" id="cabinetLogout" type="button" disabled>
+                <span data-cabinet-i18n="cabinet.logout">Log out</span>
+              </button>
+            </div>
+            <p class="cabinet-form-status" id="cabinetAccountStatus" role="status" aria-live="polite"></p>
+          </section>
+
+          <section class="cabinet-panel" id="cabinetPanelProfile" role="tabpanel" aria-labelledby="cabinetTabProfile" data-cabinet-panel="profile" hidden>
+            <div class="cabinet-panel-heading">
+              <span class="cabinet-kicker" data-cabinet-i18n="cabinet.profileKicker">PROFILE</span>
+              <h3 data-cabinet-i18n="cabinet.profileTitle">Minecraft nickname</h3>
+              <p data-cabinet-i18n="cabinet.profileText">Link a Minecraft nickname to your fly Visuals profile.</p>
+            </div>
+            <p class="cabinet-current" id="cabinetProfileCurrent" hidden></p>
+            <form class="cabinet-form" id="cabinetProfileForm">
+              <label for="cabinetNick" data-cabinet-i18n="cabinet.nickLabel">Minecraft nick</label>
+              <div class="cabinet-input-row">
+                <input id="cabinetNick" name="nick" type="text" minlength="3" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" autocomplete="off" placeholder="MinecraftNick" disabled />
+                <button class="button primary" id="cabinetLinkNick" type="submit" disabled>
+                  <span data-cabinet-i18n="cabinet.linkNick">Link nick</span>
+                </button>
+              </div>
+              <p class="cabinet-help" data-cabinet-i18n="cabinet.nickHelp">3–16 letters, numbers or underscores.</p>
+              <p class="cabinet-form-status" id="cabinetProfileStatus" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <section class="cabinet-panel" id="cabinetPanelSkin" role="tabpanel" aria-labelledby="cabinetTabSkin" data-cabinet-panel="skin" hidden>
+            <div class="cabinet-panel-heading">
+              <span class="cabinet-kicker" data-cabinet-i18n="cabinet.skinKicker">SKIN</span>
+              <h3 data-cabinet-i18n="cabinet.skinTitle">Minecraft skin</h3>
+              <p data-cabinet-i18n="cabinet.skinText">Upload a PNG skin (maximum 8 MiB) and preview it here.</p>
+            </div>
+            <div class="cabinet-skin-layout">
+              <div class="cabinet-skin-preview-wrap">
+                <img class="cabinet-skin-preview" id="cabinetSkinPreview" alt="Skin preview" hidden />
+                <div class="cabinet-skin-placeholder" id="cabinetSkinPlaceholder">
+                  <span aria-hidden="true">◈</span>
+                  <p data-cabinet-i18n="cabinet.noSkin">No skin uploaded yet.</p>
+                </div>
+              </div>
+              <div class="cabinet-skin-controls">
+                <label class="button ghost cabinet-file-label" for="cabinetSkinFile">
+                  <span data-cabinet-i18n="cabinet.chooseSkin">Choose PNG</span>
+                </label>
+                <input class="cabinet-file-input" id="cabinetSkinFile" type="file" accept="image/png,.png" disabled />
+                <button class="button primary" id="cabinetSkinUpload" type="button" disabled>
+                  <span data-cabinet-i18n="cabinet.uploadSkin">Upload skin</span>
+                </button>
+                <p class="cabinet-help" id="cabinetSkinMeta" data-cabinet-i18n="cabinet.skinHelp">PNG only · 8 MiB maximum</p>
+                <p class="cabinet-form-status" id="cabinetSkinStatus" role="status" aria-live="polite"></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="cabinet-panel" id="cabinetPanelConfigs" role="tabpanel" aria-labelledby="cabinetTabConfigs" data-cabinet-panel="configs" hidden>
+            <div class="cabinet-panel-heading cabinet-configs-heading">
+              <div>
+                <span class="cabinet-kicker" data-cabinet-i18n="cabinet.configsKicker">COMMUNITY</span>
+                <h3 data-cabinet-i18n="cabinet.configsTitle">Online public configs</h3>
+                <p data-cabinet-i18n="cabinet.configsText">Public JSON configs shared through the Worker.</p>
+              </div>
+              <button class="button ghost small" id="cabinetRefreshConfigs" type="button" disabled>
+                <span data-cabinet-i18n="cabinet.refresh">Refresh</span>
+              </button>
+            </div>
+            <p class="cabinet-form-status" id="cabinetConfigsStatus" role="status" aria-live="polite"></p>
+            <div class="cabinet-config-list" id="cabinetConfigList"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="changelog">
+      <div class="section-heading">
+        <span class="eyebrow" data-i18n="changelog.version">Version 2.1.0</span>
+        <h2 data-i18n="changelog.title">What’s new in 2.1.0</h2>
+        <p data-i18n="changelog.subtitle">The latest launcher and mod improvements, all in one release.</p>
+      </div>
+      <div class="card-grid">
+        <article class="feature-card glass"><span class="feature-icon">◈</span><h3 data-i18n="changelog.entry1.title">Obsidian Blue dark UI</h3><p data-i18n="changelog.entry1.text">Smooth solid panels, dark-blue accents, rounded shapes and non-pixel visuals across the launcher and mod.</p></article>
+        <article class="feature-card glass"><span class="feature-icon">◎</span><h3 data-i18n="changelog.entry2.title">Five languages and first-run setup</h3><p data-i18n="changelog.entry2.text">English, Українська, Polski, Русский and Deutsch, plus a guided first-run setup.</p></article>
+        <article class="feature-card glass"><span class="feature-icon">▣</span><h3 data-i18n="changelog.entry3.title">Offline profiles and flyPhone data</h3><p data-i18n="changelog.entry3.text">Multiple offline profiles with separate flyPhone data for each account, including histories, contacts and alerts.</p></article>
+        <article class="feature-card glass"><span class="feature-icon">⌨</span><h3 data-i18n="changelog.entry4.title">Keyboard and mouse sounds</h3><p data-i18n="changelog.entry4.text">Bundled sound packs with volume controls, previews and per-input toggles.</p></article>
+        <article class="feature-card glass"><span class="feature-icon">↻</span><h3 data-i18n="changelog.entry5.title">Content management and updates</h3><p data-i18n="changelog.entry5.text">Manage mods, resource packs and shaders, plus launcher and compatible mod updates with integrity checks and downgrade protection.</p></article>
+        <article class="feature-card glass"><span class="feature-icon">↝</span><h3 data-i18n="changelog.entry6.title">Smooth motion everywhere</h3><p data-i18n="changelog.entry6.text">Collapsible launcher sidebar, animated phone, modals, page reveals and a custom Minecraft title screen.</p></article>
+        <article class="feature-card glass"><span class="feature-icon">↻</span><h3 data-i18n="changelog.entry7.title">Responsive startup</h3><p data-i18n="changelog.entry7.text">A visible loading screen with progress and retry, asynchronous Java detection and background diagnostics.</p></article>
+      </div>
+    </section>
+
     <section class="section" id="requirements">
       <div class="section-heading"><span class="eyebrow" data-i18n="requirements.eyebrow">Before you play</span><h2 data-i18n="requirements.title">Simple requirements</h2></div>
       <div class="requirements-grid glass">
@@ -127,7 +274,11 @@
     <p data-i18n="footer.text">Made for smooth Minecraft visuals.</p>
     <a href="https://github.com/a26095925-bot/fly-visuals/releases" target="_blank" rel="noopener" data-i18n="footer.releases">Releases ↗</a>
   </footer>
+  <script src="config.js"></script>
   <script src="locales-ru.js"></script>
+  <script src="changelog.js"></script>
   <script src="app.js"></script>
+  <script src="cabinet.js"></script>
+  <script src="animations.js"></script>
 </body>
 </html>

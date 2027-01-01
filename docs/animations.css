@@ -1,0 +1,160 @@
+/* fly Visuals site motion: solid surfaces, opacity and transforms only. */
+.site-header {
+  animation: siteHeaderEnter .55s var(--ease) backwards;
+}
+
+body.site-ready .hero-copy > * {
+  animation: siteEnter .65s var(--ease) backwards;
+}
+body.site-ready .hero-copy > *:nth-child(2) { animation-delay: 70ms; }
+body.site-ready .hero-copy > *:nth-child(3) { animation-delay: 140ms; }
+body.site-ready .hero-copy > *:nth-child(4) { animation-delay: 210ms; }
+body.site-ready .hero-copy > *:nth-child(5) { animation-delay: 280ms; }
+body.site-ready .hero-visual {
+  animation: siteVisualEnter .8s var(--ease) 120ms backwards;
+}
+
+.section.reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity .6s var(--ease), transform .6s var(--ease);
+}
+.section.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.section.reveal.is-visible .feature-card,
+.section.reveal.is-visible .download-card {
+  animation: siteCardEnter .5s var(--ease) backwards;
+}
+.section.reveal.is-visible .feature-card:nth-child(2),
+.section.reveal.is-visible .download-card:nth-child(2) { animation-delay: 70ms; }
+.section.reveal.is-visible .feature-card:nth-child(3),
+.section.reveal.is-visible .download-card:nth-child(3) { animation-delay: 140ms; }
+.section.reveal.is-visible .feature-card:nth-child(4) { animation-delay: 210ms; }
+.section.reveal.is-visible .feature-card:nth-child(5) { animation-delay: 280ms; }
+.section.reveal.is-visible .feature-card:nth-child(6) { animation-delay: 350ms; }
+.section.reveal.is-visible .feature-card:nth-child(7) { animation-delay: 420ms; }
+
+.site-header nav a {
+  position: relative;
+}
+.site-header nav a::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -7px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--blue-light);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .25s var(--ease);
+}
+.site-header nav a:hover::after,
+.site-header nav a.is-active::after {
+  transform: scaleX(1);
+}
+.site-header nav a.is-active {
+  color: var(--text);
+}
+
+.button:active {
+  transform: translateY(0) scale(.98);
+}
+.feature-icon,
+.download-icon {
+  transition: transform .3s var(--ease), background-color .3s ease;
+}
+.feature-card:hover .feature-icon {
+  transform: translateY(-2px) rotate(-4deg);
+}
+.download-card {
+  transition: transform .3s var(--ease), border-color .3s ease;
+}
+.download-card:hover {
+  transform: translateY(-4px);
+  border-color: #2563eb;
+}
+.download-card:hover .download-icon {
+  transform: rotate(-6deg) scale(1.06);
+}
+
+.mock-sidebar span {
+  transition: transform .3s var(--ease), background-color .3s ease;
+}
+.mock-sidebar span.active {
+  transform: translateX(4px);
+}
+.mock-cards span {
+  animation: mockCardEnter .5s var(--ease) backwards;
+}
+.mock-cards span:nth-child(2) { animation-delay: 90ms; }
+.mock-cards span:nth-child(3) { animation-delay: 180ms; }
+
+.cabinet-tab {
+  transition: color .25s ease, background-color .25s ease, border-color .25s ease, transform .25s var(--ease);
+}
+.cabinet-tab:active {
+  transform: scale(.97);
+}
+.cabinet-panel.is-active {
+  animation: cabinetPanelEnter .35s var(--ease) backwards;
+}
+.cabinet-status.is-checking .cabinet-status-dot {
+  animation: siteStatusPulse 1.4s ease-in-out infinite;
+}
+.faq-list summary {
+  transition: color .25s ease;
+}
+.faq-list details[open] p {
+  animation: faqOpen .3s var(--ease) backwards;
+}
+
+@keyframes siteHeaderEnter {
+  from { opacity: 0; transform: translate3d(0, -14px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes siteEnter {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes siteVisualEnter {
+  from { opacity: 0; transform: translate3d(24px, 0, 0) scale(.97); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes siteCardEnter {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes mockCardEnter {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes cabinetPanelEnter {
+  from { opacity: 0; transform: translate3d(8px, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes siteStatusPulse {
+  0%, 100% { opacity: .45; transform: scale(.85); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+@keyframes faqOpen {
+  from { opacity: 0; transform: translate3d(0, -6px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-delay: 0ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-delay: 0ms !important;
+    transition-duration: .01ms !important;
+  }
+  .section.reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
