@@ -1,9 +1,11 @@
 {
-    "name":  "fly Visuals 2.0",
-    "launcherVersion":  "2.0.0",
-    "minecraft":  "1.21.11",
-    "launcher":  "fly-visuals-launcher-win32-x64.zip",
-    "modJar":  "fly-visuals-2.0.jar",
-    "launcherSha256":  "D1F5D7CDB0473433EBD98335CA269466E7CAB80B8E11E4269D63D7CB3335D9E5",
-    "modJarSha256":  "0B720CF49101AD90B5768B3B3EA70D688041E99DBD22CD82306DF536D0B461D0"
+  "name": "fly Visuals 2.0.1",
+  "launcherVersion": "2.0.1",
+  "minecraft": "1.21.11",
+  "launcher": "fly-visuals-setup-2.0.1-x64.exe",
+  "modJar": "fly-visuals-2.0.1.jar",
+  "launcherSha256": "22FBB6048ED71D65A9692B729B5599FD6398C107A7FD45749FFF9DB5E9622D9C",
+  "modJarSha256": "3D11AC9150F3B3E69036C74BB80A38F5BF3C54513ABEF1BE15F9082CB0C827F2",
+  "updateMetadata": "latest.yml",
+  "setupBlockmap": "fly-visuals-setup-2.0.1-x64.exe.blockmap"
 }
